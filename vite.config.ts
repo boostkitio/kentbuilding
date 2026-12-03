@@ -8,7 +8,7 @@ export default defineConfig({
     exclude: ['lucide-react'],
   },
   build: {
-    rollupOptions: {
+    rolldownOptions: {
       input: {
         main: './index.html',
       },
