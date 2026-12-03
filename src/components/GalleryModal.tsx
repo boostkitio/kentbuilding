@@ -58,7 +58,7 @@ const GalleryModal: React.FC<GalleryModalProps> = ({
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
-        className="fixed inset-0 z-50 bg-black bg-opacity-90 flex items-center justify-center p-4"
+        className="fixed inset-0 z-50 bg-black/90 flex items-center justify-center p-4"
         onClick={onClose}
       >
         <div className="relative max-w-7xl max-h-full w-full h-full flex items-center justify-center">
