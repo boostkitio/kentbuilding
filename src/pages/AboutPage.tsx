@@ -13,7 +13,7 @@ const AboutBanner: React.FC = () => {
   return (
     <section className="bg-primary-600 text-white pt-48 pb-28 relative">
               <div className="absolute inset-0 bg-[url('https://ik.imagekit.io/boostkit/Kent%20Building/Heritage%20and%20Listed/Heritage-6.jpg?updatedAt=1751887981031')] bg-cover bg-center"></div>
-        <div className="absolute inset-0 bg-gradient-to-b from-gray-900/70 to-gray-900/60"></div>
+        <div className="absolute inset-0 bg-linear-to-b from-gray-900/70 to-gray-900/60"></div>
       <div className="container-custom relative z-10 text-center">
         <h1 className="text-3xl md:text-5xl font-heading font-bold mb-6 text-white">
           About <span className="text-primary-300">Kent Building & Construction</span>
@@ -157,7 +157,7 @@ const AboutPage: React.FC = () => {
               viewport={{ once: true, margin: "-100px" }}
               className="relative"
             >
-              <div className="aspect-[3/4]">
+              <div className="aspect-3/4">
                 <img
                   src="https://ik.imagekit.io/boostkit/Kent%20Building/Spencer.jpg?updatedAt=1751970242590"
                   alt="Spencer Ellis - Managing Director of Kent Building & Construction"

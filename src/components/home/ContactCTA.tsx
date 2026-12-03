@@ -82,7 +82,7 @@ const ContactCTA: React.FC = () => {
             
             <div className="mt-10 space-y-8">
               <div className="flex items-start">
-                <div className="w-14 h-14 rounded-full bg-primary-100 flex items-center justify-center mr-5 flex-shrink-0">
+                <div className="w-14 h-14 rounded-full bg-primary-100 flex items-center justify-center mr-5 shrink-0">
                   <Phone className="text-primary-600" size={22} />
                 </div>
                 <div>
@@ -98,7 +98,7 @@ const ContactCTA: React.FC = () => {
               </div>
               
               <div className="flex items-start">
-                <div className="w-14 h-14 rounded-full bg-primary-100 flex items-center justify-center mr-5 flex-shrink-0">
+                <div className="w-14 h-14 rounded-full bg-primary-100 flex items-center justify-center mr-5 shrink-0">
                   <Mail className="text-primary-600" size={22} />
                 </div>
                 <div>
@@ -114,7 +114,7 @@ const ContactCTA: React.FC = () => {
               </div>
               
               <div className="flex items-start">
-                <div className="w-14 h-14 rounded-full bg-primary-100 flex items-center justify-center mr-5 flex-shrink-0">
+                <div className="w-14 h-14 rounded-full bg-primary-100 flex items-center justify-center mr-5 shrink-0">
                   <Clock className="text-primary-600" size={22} />
                 </div>
                 <div>
@@ -144,14 +144,14 @@ const ContactCTA: React.FC = () => {
 
             {submitStatus === 'success' && (
               <div className="mb-6 flex items-start rounded-md bg-success-50 p-4 text-success-700" role="status">
-                <CheckCircle className="mr-3 mt-0.5 flex-shrink-0" size={20} />
+                <CheckCircle className="mr-3 mt-0.5 shrink-0" size={20} />
                 <p>Thank you. Your enquiry has been received and a member of the team will be in touch shortly.</p>
               </div>
             )}
 
             {submitStatus === 'error' && (
               <div className="mb-6 flex items-start rounded-md bg-error-50 p-4 text-error-700" role="alert">
-                <AlertCircle className="mr-3 mt-0.5 flex-shrink-0" size={20} />
+                <AlertCircle className="mr-3 mt-0.5 shrink-0" size={20} />
                 <p>There was a problem sending your enquiry. Please try again or contact me by phone or email.</p>
               </div>
             )}
@@ -177,7 +177,7 @@ const ContactCTA: React.FC = () => {
                   <input
                     type="text"
                     id="firstName"
-                    className={`w-full rounded-md border px-4 py-3 focus:outline-none focus:ring-2 focus:ring-primary-500 ${errors.firstName ? 'border-error-500' : 'border-gray-300'}`}
+                    className={`w-full rounded-md border px-4 py-3 focus:outline-hidden focus:ring-2 focus:ring-primary-500 ${errors.firstName ? 'border-error-500' : 'border-gray-300'}`}
                     {...register('firstName', { required: 'First name is required' })}
                   />
                   {errors.firstName && <p className="mt-1 text-sm text-error-600">{errors.firstName.message}</p>}
@@ -189,7 +189,7 @@ const ContactCTA: React.FC = () => {
                   <input
                     type="text"
                     id="lastName"
-                    className={`w-full rounded-md border px-4 py-3 focus:outline-none focus:ring-2 focus:ring-primary-500 ${errors.lastName ? 'border-error-500' : 'border-gray-300'}`}
+                    className={`w-full rounded-md border px-4 py-3 focus:outline-hidden focus:ring-2 focus:ring-primary-500 ${errors.lastName ? 'border-error-500' : 'border-gray-300'}`}
                     {...register('lastName', { required: 'Last name is required' })}
                   />
                   {errors.lastName && <p className="mt-1 text-sm text-error-600">{errors.lastName.message}</p>}
@@ -203,7 +203,7 @@ const ContactCTA: React.FC = () => {
                 <input
                   type="email"
                   id="email"
-                  className={`w-full rounded-md border px-4 py-3 focus:outline-none focus:ring-2 focus:ring-primary-500 ${errors.email ? 'border-error-500' : 'border-gray-300'}`}
+                  className={`w-full rounded-md border px-4 py-3 focus:outline-hidden focus:ring-2 focus:ring-primary-500 ${errors.email ? 'border-error-500' : 'border-gray-300'}`}
                   {...register('email', {
                     required: 'Email address is required',
                     pattern: { value: /^\S+@\S+\.\S+$/, message: 'Enter a valid email address' },
@@ -219,7 +219,7 @@ const ContactCTA: React.FC = () => {
                 <input
                   type="tel"
                   id="phone"
-                  className={`w-full rounded-md border px-4 py-3 focus:outline-none focus:ring-2 focus:ring-primary-500 ${errors.phone ? 'border-error-500' : 'border-gray-300'}`}
+                  className={`w-full rounded-md border px-4 py-3 focus:outline-hidden focus:ring-2 focus:ring-primary-500 ${errors.phone ? 'border-error-500' : 'border-gray-300'}`}
                   {...register('phone', { required: 'Phone number is required' })}
                 />
                 {errors.phone && <p className="mt-1 text-sm text-error-600">{errors.phone.message}</p>}
@@ -231,7 +231,7 @@ const ContactCTA: React.FC = () => {
                 </label>
                 <select
                   id="projectType"
-                  className={`w-full rounded-md border px-4 py-3 focus:outline-none focus:ring-2 focus:ring-primary-500 ${errors.projectType ? 'border-error-500' : 'border-gray-300'}`}
+                  className={`w-full rounded-md border px-4 py-3 focus:outline-hidden focus:ring-2 focus:ring-primary-500 ${errors.projectType ? 'border-error-500' : 'border-gray-300'}`}
                   {...register('projectType', { required: 'Select a project type' })}
                 >
                   <option value="">Select Project Type</option>
@@ -253,7 +253,7 @@ const ContactCTA: React.FC = () => {
                 <textarea
                   id="message"
                   rows={5}
-                  className="w-full px-4 py-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary-500"
+                  className="w-full px-4 py-3 border border-gray-300 rounded-md focus:outline-hidden focus:ring-2 focus:ring-primary-500"
                   placeholder="Please provide details about your project..."
                   {...register('message')}
                 ></textarea>

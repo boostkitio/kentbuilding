@@ -15,7 +15,7 @@ const Hero: React.FC = () => {
         className="absolute inset-0 bg-center bg-cover"
         style={{ backgroundImage: `url(${staticSlide.image})` }}
       />
-      <div className="absolute inset-0 bg-gradient-to-b from-gray-900/70 to-gray-900/60" />
+      <div className="absolute inset-0 bg-linear-to-b from-gray-900/70 to-gray-900/60" />
 
       {/* Content */}
       <div className="container-custom relative flex flex-col justify-start">
@@ -25,7 +25,7 @@ const Hero: React.FC = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className="text-4xl md:text-5xl lg:text-6xl text-white font-heading font-bold leading-tight tracking-tight"
+            className="text-4xl md:text-5xl lg:text-6xl text-white font-heading font-bold leading-tight md:leading-none tracking-tight"
           >
             {staticSlide.title}
           </motion.h1>

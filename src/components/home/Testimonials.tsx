@@ -110,7 +110,7 @@ const Testimonials: React.FC = () => {
     <section className="py-16 bg-primary-600 relative overflow-hidden">
       <div className="absolute inset-0">
                         <div className="absolute top-0 left-0 w-full h-full bg-[url('https://ik.imagekit.io/boostkit/Kent%20Building/Restoration%20and%20Refurbishment/Restoration-6.jpg?updatedAt=1751887634085')] bg-cover bg-center" />
-                        <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-b from-gray-900/70 to-gray-900/60" />
+                        <div className="absolute top-0 left-0 w-full h-full bg-linear-to-b from-gray-900/70 to-gray-900/60" />
       </div>
 
       <div className="container-custom relative z-10">
@@ -158,7 +158,7 @@ const Testimonials: React.FC = () => {
                           />
                         ))}
                       </div>
-                      <span className="text-gray-600 text-sm border border-gray-200 rounded px-2 py-1">
+                      <span className="text-gray-600 text-sm border border-gray-200 rounded-sm px-2 py-1">
                         {testimonial.project}
                       </span>
                     </div>

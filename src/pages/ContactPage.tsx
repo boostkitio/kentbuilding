@@ -15,12 +15,12 @@ const ContactBanner: React.FC = () => {
   return (
     <section className="bg-primary-600 text-white pt-48 pb-28 relative">
               <div className="absolute inset-0 bg-[url('https://ik.imagekit.io/boostkit/Kent%20Building/New%20Builds/New-Build-7.jpg?updatedAt=1751969642061')] bg-cover bg-center"></div>
-        <div className="absolute inset-0 bg-gradient-to-b from-gray-900/70 to-gray-900/60"></div>
+        <div className="absolute inset-0 bg-linear-to-b from-gray-900/70 to-gray-900/60"></div>
       <div className="container-custom relative z-10 text-center">
         <h1 className="text-3xl md:text-5xl font-heading font-bold mb-6 text-white">
           Contact <span className="text-primary-300">Us</span>
         </h1>
-                    <p className="text-xl text-primary-100 max-w-2xl mx-auto break-words">
+                    <p className="text-xl text-primary-100 max-w-2xl mx-auto wrap-break-word">
               Get in touch with our team to discuss your construction project or request a free quote. Call 07766 141811 or email spencer@kentbuildingandconstruction.co.uk
             </p>
       </div>
@@ -146,7 +146,7 @@ const ContactPage: React.FC = () => {
 
               <div className="space-y-6">
                 <div className="flex items-start">
-                  <div className="w-12 h-12 rounded-full bg-primary-100 flex items-center justify-center mr-4 flex-shrink-0">
+                  <div className="w-12 h-12 rounded-full bg-primary-100 flex items-center justify-center mr-4 shrink-0">
                     <Phone className="text-primary-600" size={20} />
                   </div>
                   <div>
@@ -161,7 +161,7 @@ const ContactPage: React.FC = () => {
                 </div>
 
                 <div className="flex items-start">
-                  <div className="w-12 h-12 rounded-full bg-primary-100 flex items-center justify-center mr-4 flex-shrink-0">
+                  <div className="w-12 h-12 rounded-full bg-primary-100 flex items-center justify-center mr-4 shrink-0">
                     <Mail className="text-primary-600" size={20} />
                   </div>
                   <div>
@@ -178,7 +178,7 @@ const ContactPage: React.FC = () => {
 
 
                 <div className="flex items-start">
-                  <div className="w-12 h-12 rounded-full bg-primary-100 flex items-center justify-center mr-4 flex-shrink-0">
+                  <div className="w-12 h-12 rounded-full bg-primary-100 flex items-center justify-center mr-4 shrink-0">
                     <Clock className="text-primary-600" size={20} />
                   </div>
                   <div>
@@ -234,7 +234,7 @@ const ContactPage: React.FC = () => {
 
                 {submitStatus === 'success' && (
                   <div className="mb-6 p-4 bg-success-50 text-success-700 rounded-md flex items-start">
-                    <CheckCircle className="mr-3 flex-shrink-0 mt-0.5" size={20} />
+                    <CheckCircle className="mr-3 shrink-0 mt-0.5" size={20} />
                     <p>
                       Thank you for your message! We've received your inquiry and a member of our team will be in touch with you shortly.
                     </p>
@@ -243,7 +243,7 @@ const ContactPage: React.FC = () => {
 
                 {submitStatus === 'error' && (
                   <div className="mb-6 p-4 bg-error-50 text-error-700 rounded-md flex items-start">
-                    <AlertCircle className="mr-3 flex-shrink-0 mt-0.5" size={20} />
+                    <AlertCircle className="mr-3 shrink-0 mt-0.5" size={20} />
                     <p>
                       There was an error submitting your form. Please try again or contact us directly via phone or email.
                     </p>
@@ -265,7 +265,7 @@ const ContactPage: React.FC = () => {
                       <input
                         type="text"
                         id="firstName"
-                        className={`w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-primary-500 ${
+                        className={`w-full px-4 py-2 border rounded-md focus:outline-hidden focus:ring-2 focus:ring-primary-500 ${
                           errors.firstName ? 'border-error-500' : 'border-gray-300'
                         }`}
                         {...register('firstName', { required: 'First name is required' })}
@@ -281,7 +281,7 @@ const ContactPage: React.FC = () => {
                       <input
                         type="text"
                         id="lastName"
-                        className={`w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-primary-500 ${
+                        className={`w-full px-4 py-2 border rounded-md focus:outline-hidden focus:ring-2 focus:ring-primary-500 ${
                           errors.lastName ? 'border-error-500' : 'border-gray-300'
                         }`}
                         {...register('lastName', { required: 'Last name is required' })}
@@ -299,7 +299,7 @@ const ContactPage: React.FC = () => {
                     <input
                       type="email"
                       id="email"
-                      className={`w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-primary-500 ${
+                      className={`w-full px-4 py-2 border rounded-md focus:outline-hidden focus:ring-2 focus:ring-primary-500 ${
                         errors.email ? 'border-error-500' : 'border-gray-300'
                       }`}
                       {...register('email', {
@@ -322,7 +322,7 @@ const ContactPage: React.FC = () => {
                     <input
                       type="tel"
                       id="phone"
-                      className={`w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-primary-500 ${
+                      className={`w-full px-4 py-2 border rounded-md focus:outline-hidden focus:ring-2 focus:ring-primary-500 ${
                         errors.phone ? 'border-error-500' : 'border-gray-300'
                       }`}
                       {...register('phone', { required: 'Phone number is required' })}
@@ -338,7 +338,7 @@ const ContactPage: React.FC = () => {
                     </label>
                     <select
                       id="projectType"
-                      className={`w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-primary-500 ${
+                      className={`w-full px-4 py-2 border rounded-md focus:outline-hidden focus:ring-2 focus:ring-primary-500 ${
                         errors.projectType ? 'border-error-500' : 'border-gray-300'
                       }`}
                       {...register('projectType', { required: 'Please select a project type' })}
@@ -365,7 +365,7 @@ const ContactPage: React.FC = () => {
                     <textarea
                       id="message"
                       rows={4}
-                      className={`w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-primary-500 ${
+                      className={`w-full px-4 py-2 border rounded-md focus:outline-hidden focus:ring-2 focus:ring-primary-500 ${
                         errors.message ? 'border-error-500' : 'border-gray-300'
                       }`}
                       placeholder="Please provide details about your project..."

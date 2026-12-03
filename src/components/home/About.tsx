@@ -26,7 +26,7 @@ const About: React.FC = () => {
             viewport={{ once: true, margin: "-100px" }}
             className="relative"
           >
-            <div className="relative aspect-[4/3] rounded-lg overflow-hidden shadow-custom-lg">
+            <div className="relative aspect-4/3 rounded-lg overflow-hidden shadow-custom-lg">
               <img
                 src="https://ik.imagekit.io/boostkit/Kent%20Building/HP.jpg?updatedAt=1751885849914"
                 alt="Kent Building & Construction team at work"
@@ -79,7 +79,7 @@ const About: React.FC = () => {
                   key={index}
                   className="flex items-center"
                 >
-                  <div className="w-7 h-7 rounded-full bg-primary-100 flex items-center justify-center mr-3 flex-shrink-0">
+                  <div className="w-7 h-7 rounded-full bg-primary-100 flex items-center justify-center mr-3 shrink-0">
                     <Check size={16} className="text-primary-600" />
                   </div>
                   <p className="text-gray-700">{advantage}</p>

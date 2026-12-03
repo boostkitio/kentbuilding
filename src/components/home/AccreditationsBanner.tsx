@@ -50,7 +50,7 @@ const AccreditationsBanner: React.FC = () => {
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.3, delay: index * 0.1 }}
               viewport={{ once: true }}
-              className="bg-white p-6 rounded-lg shadow-sm flex flex-col items-center text-center"
+              className="bg-white p-6 rounded-lg shadow-xs flex flex-col items-center text-center"
             >
               <div className="w-12 h-12 rounded-full bg-primary-100 flex items-center justify-center mb-3">
                 {item.isImage && item.imageSrc ? (

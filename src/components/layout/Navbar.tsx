@@ -80,7 +80,7 @@ const logoColorUrl = "https://ik.imagekit.io/boostkit/Kent%20Building/KBAC%20V2.
 
           <a
             href="tel:07766141811"
-            className="btn btn-primary flex items-center ml-3 text-sm px-5 py-2.5"
+            className="btn btn-primary flex items-center text-sm px-5 py-2.5"
           >
             <Phone size={16} className="mr-2" />
             <span>07766 141 811</span>

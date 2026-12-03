@@ -26,7 +26,7 @@ const Footer: React.FC = () => {
               />
             </Link>
 
-            <p className="mt-5 text-gray-400 leading-relaxed">
+            <p className="text-gray-400 leading-relaxed">
               Building Excellence across the South East since 2008. Exceptional craftsmanship and superior service for every project.
             </p>
           </div>
@@ -87,7 +87,7 @@ const Footer: React.FC = () => {
             <ul className="space-y-5">
 
               <li className="flex">
-                <Phone className="mr-4 text-primary-400 flex-shrink-0" size={20} />
+                <Phone className="mr-4 text-primary-400 shrink-0" size={20} />
                 <a
                   href="tel:07766141811"
                   className="text-gray-400 hover:text-primary-400 transition-colors"
@@ -96,7 +96,7 @@ const Footer: React.FC = () => {
                 </a>
               </li>
               <li className="flex">
-                <Mail className="mr-4 text-primary-400 flex-shrink-0" size={20} />
+                <Mail className="mr-4 text-primary-400 shrink-0" size={20} />
                 <a
                   href="mailto:spencer@kentbuildingandconstruction.co.uk"
                   className="text-gray-400 hover:text-primary-400 transition-colors"

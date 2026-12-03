@@ -138,7 +138,7 @@ const ServiceBanner: React.FC = () => {
   return (
     <section className="bg-primary-600 text-white pt-48 pb-28 relative">
               <div className="absolute inset-0 bg-[url('https://ik.imagekit.io/boostkit/Kent%20Building/Extensions/Extensions-3.jpg?updatedAt=1751885526967')] bg-cover bg-center"></div>
-      <div className="absolute inset-0 bg-gradient-to-b from-gray-900/70 to-gray-900/60"></div>
+      <div className="absolute inset-0 bg-linear-to-b from-gray-900/70 to-gray-900/60"></div>
       <div className="container-custom relative z-10 text-center">
         <h1 className="text-3xl md:text-5xl font-heading font-bold mb-6 text-white">
           Our Building <span className="text-primary-300">Services</span>
@@ -291,7 +291,7 @@ const ServicesPage: React.FC = () => {
                     <div className="space-y-3 mb-8">
                       {service.features.map((feature) => (
                         <div key={feature} className="flex items-start">
-                          <div className="w-5 h-5 rounded-full bg-primary-100 flex items-center justify-center mr-3 mt-1 flex-shrink-0">
+                          <div className="w-5 h-5 rounded-full bg-primary-100 flex items-center justify-center mr-3 mt-1 shrink-0">
                             <div className="w-2 h-2 rounded-full bg-primary-600"></div>
                           </div>
                           <p className="text-gray-700">{feature}</p>
@@ -324,7 +324,7 @@ const ServicesPage: React.FC = () => {
             </p>
           </div>
 
-          <div className="mb-10 md:mb-20 grid grid-cols-1 md:grid-cols-3 gap-8 bg-white/10 backdrop-blur-sm rounded-lg p-8">
+          <div className="mb-10 md:mb-20 grid grid-cols-1 md:grid-cols-3 gap-8 bg-white/10 backdrop-blur-xs rounded-lg p-8">
             {benefits.map((benefit, index) => (
               <motion.div
                 key={benefit.title}

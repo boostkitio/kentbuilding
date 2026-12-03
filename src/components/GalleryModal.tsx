@@ -126,7 +126,7 @@ const GalleryModal: React.FC<GalleryModalProps> = ({
                   e.stopPropagation();
                   onNavigate(index);
                 }}
-                className={`flex-shrink-0 w-16 h-16 rounded-lg overflow-hidden border-2 transition-all ${
+                className={`shrink-0 w-16 h-16 rounded-lg overflow-hidden border-2 transition-all ${
                   index === currentIndex 
                     ? 'border-primary-500 scale-110' 
                     : 'border-transparent hover:border-white'
