@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import { X, ChevronLeft, ChevronRight } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { photoAlt, thumbnail } from '../projectPhotos';
 
 interface GalleryModalProps {
   isOpen: boolean;
@@ -106,7 +107,7 @@ const GalleryModal: React.FC<GalleryModalProps> = ({
           >
             <img
               src={images[currentIndex]}
-              alt={`Gallery image ${currentIndex + 1}`}
+              alt={photoAlt(images[currentIndex], `Gallery image ${currentIndex + 1}`)}
               className="max-w-full max-h-full object-contain"
               loading="lazy"
             />
@@ -133,8 +134,8 @@ const GalleryModal: React.FC<GalleryModalProps> = ({
                 }`}
               >
                 <img
-                  src={image}
-                  alt={`Thumbnail ${index + 1}`}
+                  src={thumbnail(image)}
+                  alt={photoAlt(image, `Thumbnail ${index + 1}`)}
                   className="w-full h-full object-cover"
                   loading="lazy"
                 />

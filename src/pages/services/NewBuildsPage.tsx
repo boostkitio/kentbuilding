@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { CheckCircle, ArrowRight, Phone, Mail } from 'lucide-react';
+import { photoAlt, photos, thumbnail } from '../../projectPhotos';
 import GalleryModal from '../../components/GalleryModal';
 
 const NewBuildsPage: React.FC = () => {
@@ -10,6 +11,11 @@ const NewBuildsPage: React.FC = () => {
 
   // Gallery images array
   const galleryImages = [
+    photos.kitchenHall.src,
+    photos.stairLanding.src,
+    photos.kitchenEntrance.src,
+    photos.stairSkylight.src,
+    photos.oakStairs.src,
     'https://ik.imagekit.io/boostkit/Kent%20Building/New%20Builds/New-Build-1.jpg?updatedAt=1751969384287',
     'https://ik.imagekit.io/boostkit/Kent%20Building/New%20Builds/New-Build-2.jpg?updatedAt=1751969384246',
     'https://ik.imagekit.io/boostkit/Kent%20Building/New%20Builds/New-Build-3.jpg?updatedAt=1751969384177',
@@ -150,10 +156,11 @@ const NewBuildsPage: React.FC = () => {
               viewport={{ once: true, margin: "-100px" }}
             >
               <img 
-                src="https://ik.imagekit.io/boostkit/Kent%20Building/New%20Builds/New-Build-7.jpg?updatedAt=1751969642061"
-                alt="New Build Home"
+                {...photos.stairLanding}
+                width={1350}
+                height={1800}
                 className="w-full h-96 object-cover rounded-lg shadow-lg"
-                loading="lazy"
+                loading="eager"
               />
             </motion.div>
           </div>
@@ -167,15 +174,16 @@ const NewBuildsPage: React.FC = () => {
                   key={index}
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.5, delay: index * 0.1 }}
+                  // Cap the stagger at one desktop row for long galleries.
+                  transition={{ duration: 0.5, delay: (index % 3) * 0.1 }}
                   viewport={{ once: true, margin: "-100px" }}
                   className="group cursor-pointer"
                   onClick={() => openGallery(index)}
                 >
                   <div className="relative overflow-hidden rounded-lg shadow-lg">
                     <img 
-                      src={image}
-                      alt={`New Build Project ${index + 1}`}
+                      src={thumbnail(image)}
+                      alt={photoAlt(image, `New Build Project ${index + 1}`)}
                       className="w-full h-64 object-cover transition-transform duration-300 group-hover:scale-105"
                       loading="lazy"
                     />

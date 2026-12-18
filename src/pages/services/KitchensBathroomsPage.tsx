@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { CheckCircle, ArrowRight, Phone, Mail } from 'lucide-react';
+import { photoAlt, photos, thumbnail } from '../../projectPhotos';
 import GalleryModal from '../../components/GalleryModal';
 
 const KitchensBathroomsPage: React.FC = () => {
@@ -10,7 +11,13 @@ const KitchensBathroomsPage: React.FC = () => {
 
   // Gallery images array - Kitchens first, then Bathrooms
   const galleryImages = [
-    // Kitchen Images
+    // Kitchen and adjoining staircase
+    photos.kitchenDiner.src,
+    photos.kitchenEntrance.src,
+    photos.kitchenIsland.src,
+    photos.kitchenHall.src,
+    photos.oakStairs.src,
+    photos.stairSkylight.src,
     'https://ik.imagekit.io/boostkit/Kent%20Building/Kitchens%20and%20Bathrooms/Kitchens-2.jpg?updatedAt=1753206851973',
     'https://ik.imagekit.io/boostkit/Kent%20Building/Kitchens%20and%20Bathrooms/Kitchens-3.jpg?updatedAt=1753206852046',
     'https://ik.imagekit.io/boostkit/Kent%20Building/Kitchens%20and%20Bathrooms/Kitchens-4.jpg?updatedAt=1753206852068',
@@ -21,6 +28,14 @@ const KitchensBathroomsPage: React.FC = () => {
     'https://ik.imagekit.io/boostkit/Kent%20Building/Kitchens%20and%20Bathrooms/Kitchens-9.jpg?updatedAt=1753206854734',
     'https://ik.imagekit.io/boostkit/Kent%20Building/Kitchens%20and%20Bathrooms/Kitchens-10.jpg?updatedAt=1753206854794',
     // Bathroom Images
+    photos.loftBathroom.src,
+    photos.cornerShower.src,
+    photos.loftShower.src,
+    photos.floatingVanity.src,
+    photos.whirlpoolBath.src,
+    photos.curvedShower.src,
+    photos.loftBath.src,
+    photos.recessedShelves.src,
     'https://ik.imagekit.io/boostkit/Kent%20Building/Kitchens%20and%20Bathrooms/Bathrooms-1.jpg?updatedAt=1753206851995',
     'https://ik.imagekit.io/boostkit/Kent%20Building/Kitchens%20and%20Bathrooms/Bathrooms-2.jpg?updatedAt=1753206852049',
     'https://ik.imagekit.io/boostkit/Kent%20Building/Kitchens%20and%20Bathrooms/Bathrooms-3.jpg?updatedAt=1753206852047',
@@ -159,10 +174,11 @@ const KitchensBathroomsPage: React.FC = () => {
               viewport={{ once: true, margin: "-100px" }}
             >
               <img 
-                src="https://ik.imagekit.io/boostkit/Kent%20Building/Kitchens%20and%20Bathrooms/Kitchens-8.jpg?updatedAt=1753206854630"
-                alt="Kitchen and Bathroom Project"
+                {...photos.kitchenIsland}
+                width={1800}
+                height={1350}
                 className="w-full h-96 object-cover rounded-lg shadow-lg"
-                loading="lazy"
+                loading="eager"
               />
             </motion.div>
           </div>
@@ -176,15 +192,16 @@ const KitchensBathroomsPage: React.FC = () => {
                   key={index}
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.5, delay: index * 0.1 }}
+                  // Cap the stagger at one desktop row for long galleries.
+                  transition={{ duration: 0.5, delay: (index % 3) * 0.1 }}
                   viewport={{ once: true, margin: "-100px" }}
                   className="group cursor-pointer"
                   onClick={() => openGallery(index)}
                 >
                   <div className="relative overflow-hidden rounded-lg shadow-lg">
                     <img 
-                      src={image}
-                      alt={`Kitchen Bathroom Project ${index + 1}`}
+                      src={thumbnail(image)}
+                      alt={photoAlt(image, `Kitchen Bathroom Project ${index + 1}`)}
                       className="w-full h-64 object-cover transition-transform duration-300 group-hover:scale-105"
                       loading="lazy"
                     />
