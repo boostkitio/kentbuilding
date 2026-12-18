@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { CheckCircle, ArrowRight, Phone, Mail } from 'lucide-react';
-import { photoAlt, thumbnail } from '../../projectPhotos';
+import { photoAlt, photos, thumbnail } from '../../projectPhotos';
 import GalleryModal from '../../components/GalleryModal';
 
 const KitchensBathroomsPage: React.FC = () => {
@@ -12,12 +12,12 @@ const KitchensBathroomsPage: React.FC = () => {
   // Gallery images array - Kitchens first, then Bathrooms
   const galleryImages = [
     // Kitchen and adjoining staircase
-    '/projects/kitchen-island.webp',
-    '/projects/kitchen-entrance.webp',
-    '/projects/kitchen-diner.webp',
-    '/projects/kitchen-hall.webp',
-    '/projects/oak-stairs.webp',
-    '/projects/stair-skylight.webp',
+    photos.kitchenDiner.src,
+    photos.kitchenEntrance.src,
+    photos.kitchenIsland.src,
+    photos.kitchenHall.src,
+    photos.oakStairs.src,
+    photos.stairSkylight.src,
     'https://ik.imagekit.io/boostkit/Kent%20Building/Kitchens%20and%20Bathrooms/Kitchens-2.jpg?updatedAt=1753206851973',
     'https://ik.imagekit.io/boostkit/Kent%20Building/Kitchens%20and%20Bathrooms/Kitchens-3.jpg?updatedAt=1753206852046',
     'https://ik.imagekit.io/boostkit/Kent%20Building/Kitchens%20and%20Bathrooms/Kitchens-4.jpg?updatedAt=1753206852068',
@@ -28,14 +28,14 @@ const KitchensBathroomsPage: React.FC = () => {
     'https://ik.imagekit.io/boostkit/Kent%20Building/Kitchens%20and%20Bathrooms/Kitchens-9.jpg?updatedAt=1753206854734',
     'https://ik.imagekit.io/boostkit/Kent%20Building/Kitchens%20and%20Bathrooms/Kitchens-10.jpg?updatedAt=1753206854794',
     // Bathroom Images
-    '/projects/loft-bathroom.webp',
-    '/projects/corner-shower.webp',
-    '/projects/loft-shower.webp',
-    '/projects/floating-vanity.webp',
-    '/projects/whirlpool-bath.webp',
-    '/projects/curved-shower.webp',
-    '/projects/loft-bath.webp',
-    '/projects/recessed-shelves.webp',
+    photos.loftBathroom.src,
+    photos.cornerShower.src,
+    photos.loftShower.src,
+    photos.floatingVanity.src,
+    photos.whirlpoolBath.src,
+    photos.curvedShower.src,
+    photos.loftBath.src,
+    photos.recessedShelves.src,
     'https://ik.imagekit.io/boostkit/Kent%20Building/Kitchens%20and%20Bathrooms/Bathrooms-1.jpg?updatedAt=1753206851995',
     'https://ik.imagekit.io/boostkit/Kent%20Building/Kitchens%20and%20Bathrooms/Bathrooms-2.jpg?updatedAt=1753206852049',
     'https://ik.imagekit.io/boostkit/Kent%20Building/Kitchens%20and%20Bathrooms/Bathrooms-3.jpg?updatedAt=1753206852047',
@@ -174,10 +174,11 @@ const KitchensBathroomsPage: React.FC = () => {
               viewport={{ once: true, margin: "-100px" }}
             >
               <img 
-                src="/projects/kitchen-island.webp"
-                alt="Painted kitchen island beside a timber post and curved cabinetry"
+                {...photos.kitchenIsland}
+                width={1800}
+                height={1350}
                 className="w-full h-96 object-cover rounded-lg shadow-lg"
-                loading="lazy"
+                loading="eager"
               />
             </motion.div>
           </div>
@@ -191,6 +192,7 @@ const KitchensBathroomsPage: React.FC = () => {
                   key={index}
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
+                  // Cap the stagger at one desktop row for long galleries.
                   transition={{ duration: 0.5, delay: (index % 3) * 0.1 }}
                   viewport={{ once: true, margin: "-100px" }}
                   className="group cursor-pointer"

@@ -1,7 +1,7 @@
-import { photoAlt, thumbnail } from '../projectPhotos';
 import React, { useEffect } from 'react';
 import { X, ChevronLeft, ChevronRight } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { photoAlt, thumbnail } from '../projectPhotos';
 
 interface GalleryModalProps {
   isOpen: boolean;
@@ -135,7 +135,7 @@ const GalleryModal: React.FC<GalleryModalProps> = ({
               >
                 <img
                   src={thumbnail(image)}
-                  alt={`Thumbnail ${index + 1}`}
+                  alt={photoAlt(image, `Thumbnail ${index + 1}`)}
                   className="w-full h-full object-cover"
                   loading="lazy"
                 />
